@@ -17,6 +17,7 @@ const STACK_COIN_FIRST_Y := CONFIG.STACK_COIN_FIRST_Y
 const STACK_COIN_STEP := CONFIG.STACK_COIN_STEP
 const STACK_HITBOX_SIZE := CONFIG.STACK_HITBOX_SIZE
 signal wallet_changed(coins_carried: int, converted_money: float)
+signal coins_deposited(coins: int, total_money: float)
 signal died
 
 @onready var pixel_visuals: Node2D = $PixelVisuals
@@ -63,7 +64,8 @@ func _physics_process(delta: float) -> void:
 	if red_coin_time_left > 0.0:
 		red_coin_time_left = maxf(0.0, red_coin_time_left - delta)
 	var crouching := false
-	var steering := Input.get_axis("ui_left", "ui_right")
+	var keyboard_steering := Input.get_axis("ui_left", "ui_right")
+	var steering := clampf(keyboard_steering + GamepadInput.get_axis_x(), -1.0, 1.0)
 	var speed_penalty := float(coins_collected) * SPEED_LOSS_PER_COIN
 	var base_speed := RUN_SPEED if speed_boost_time_left > 0.0 else maxf(MIN_RUN_SPEED, RUN_SPEED - speed_penalty)
 	var blended_base_speed := base_speed
@@ -95,14 +97,16 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 	else:
 		velocity.y += GRAVITY * delta
-	var jump_pressed := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")
+	var controller_jump_pressed := GamepadInput.take_jump_press()
+	var jump_pressed := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or controller_jump_pressed
 	if not crouching and jump_pressed:
 		if is_on_floor():
 			velocity.y = JUMP_SPEED
 		else:
 			velocity.y = DOUBLE_JUMP_SPEED
 			_spawn_air_jump_bubbles()
-	var jump_held := Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_up")
+		GameAudio.play_jump()
+	var jump_held := Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_up") or GamepadInput.is_jump_held()
 	if not is_on_floor() and velocity.y < 0.0 and jump_held:
 		velocity.y += GRAVITY * delta * 0.45
 	move_and_slide()
@@ -150,6 +154,7 @@ func collect_coin(
 	pickup_scale: Vector2 = Vector2.ONE
 ) -> void:
 	coins_collected += 1
+	GameAudio.play_coin()
 	var layer := Sprite2D.new()
 	layer.texture = pickup_texture if source_position != Vector2.ZERO else carried_texture
 	var target_position := Vector2(0.0, STACK_COIN_FIRST_Y - STACK_COIN_STEP * float(coins_collected - 1))
@@ -312,6 +317,7 @@ func deposit_coins(exchange_target: Node2D = null) -> int:
 			layer.queue_free()
 	current_run_speed = RUN_SPEED
 	wallet_changed.emit(coins_collected, money_converted)
+	coins_deposited.emit(deposited, money_converted)
 	return deposited
 
 func _lose_carried_coins() -> void:

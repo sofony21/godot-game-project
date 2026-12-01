@@ -6,7 +6,7 @@
 - The level alternates flat stretches and platform stretches. Move the `Flat_1`, `Platforms_1`, `Flat_2` and following markers under `Level/StretchMarkers` to plan the order; editor-placed items remain independent.
 - Move `Level/StartPoint` to change where the opening swim ends. The intro lasts 1.25 seconds by default; adjust `INTRO_DURATION` in `scripts/game_config.gd`.
 - Platforms use whole 64-pixel grid units through `width_tiles`. Their 50-pixel visual layer and one-way collision share `GROUND_TOP_THICKNESS` with the ground in `scripts/game_config.gd`; edit the shared ground top-layer drawing to keep its bands and pixel pattern consistent.
-- The map has 19 coins, including one blue and one red special. Keep `MAP_COIN_COUNT`, `MAP_GOLD_COIN_COUNT`, and special coin counts in `scripts/game_config.gd` aligned with the editor-placed instances. The final ground stretch has ten coins for the $70 goal.
+- The map has 32 coins, including one blue and one red special. Keep `MAP_COIN_COUNT`, `MAP_GOLD_COIN_COUNT`, and special coin counts in `scripts/game_config.gd` aligned with the editor-placed instances. The bank goal is $100.
 - Safes show editor warnings if their collision bounds overlap another object or if the final portal clearance is too small.
 - Ground runs are single continuous segments between pits. Each pit uses even whole 64-pixel units so both ground edges stay on the level grid; its editor warning reports any edge mismatch.
 - Grid snap is enabled at 4 pixels in the 2D editor for this scene. Toggle it with **Shift+G**. Use the scene’s group tags and readable names when adding instances.

@@ -35,13 +35,21 @@ width_pixels = 3328.0
 position = Vector2(8352, 565)
 width_pixels = 3904.0
 
+[node name="Ground_10304_11776" parent="Ground" unique_id=645832738 instance=ExtResource("2_vi5kq")]
+position = Vector2(11040, 565)
+width_pixels = 1472.0
+
+[node name="Ground_12032_15360" parent="Ground" unique_id=977434609 instance=ExtResource("2_vi5kq")]
+position = Vector2(13696, 565)
+width_pixels = 3328.0
+
 [node name="GroundDecorations" type="Node2D" parent="." unique_id=1239198662]
 metadata/_edit_lock_ = true
 
 [node name="ContinuousSeabedMass" type="Polygon2D" parent="GroundDecorations" unique_id=1936073294]
 z_index = -2
 color = Color(0.15686275, 0.23137255, 0.28627452, 1)
-polygon = PackedVector2Array(-512, 555, 10880, 555, 10880, 875, -512, 875)
+polygon = PackedVector2Array(-512, 555, 15872, 555, 15872, 875, -512, 875)
 
 [node name="Coins" type="Node2D" parent="." unique_id=707394568]
 
@@ -111,6 +119,36 @@ position = Vector2(8732, 508)
 [node name="Coin_FinalBank_03" parent="Coins" unique_id=329656861 instance=ExtResource("4_3ccbu")]
 position = Vector2(3044, 500)
 
+[node name="Coin_Extension_01" parent="Coins" unique_id=1335382640 instance=ExtResource("4_3ccbu")]
+position = Vector2(10448, 507)
+
+[node name="Coin_Extension_02" parent="Coins" unique_id=375439114 instance=ExtResource("4_3ccbu")]
+position = Vector2(11168, 507)
+
+[node name="Coin_Extension_03" parent="Coins" unique_id=871927360 instance=ExtResource("4_3ccbu")]
+position = Vector2(10944, 215)
+
+[node name="Coin_Extension_04" parent="Coins" unique_id=787563847 instance=ExtResource("4_3ccbu")]
+position = Vector2(11456, -25)
+
+[node name="Coin_Extension_05" parent="Coins" unique_id=1345948807 instance=ExtResource("4_3ccbu")]
+position = Vector2(11520, 507)
+
+[node name="Coin_Extension_06" parent="Coins" unique_id=1526488768 instance=ExtResource("4_3ccbu")]
+position = Vector2(12128, 507)
+
+[node name="Coin_Extension_07" parent="Coins" unique_id=1983438310 instance=ExtResource("4_3ccbu")]
+position = Vector2(12416, 215)
+
+[node name="Coin_Extension_08" parent="Coins" unique_id=902889304 instance=ExtResource("4_3ccbu")]
+position = Vector2(13120, -25)
+
+[node name="Coin_Extension_09" parent="Coins" unique_id=1673628689 instance=ExtResource("4_3ccbu")]
+position = Vector2(13568, 507)
+
+[node name="Coin_Extension_10" parent="Coins" unique_id=777371331 instance=ExtResource("4_3ccbu")]
+position = Vector2(13856, 507)
+
 [node name="Wallets" type="Node2D" parent="." unique_id=444078437]
 
 [node name="Wallet_HighRoute_01" parent="Wallets" unique_id=1852472634 instance=ExtResource("12_c2s76")]
@@ -137,6 +175,19 @@ animation_seed = 4.0
 position = Vector2(8128, 380)
 animation_seed = 7.0
 
+[node name="Wallet_Extension_Walking" parent="Wallets" unique_id=364139162 instance=ExtResource("12_c2s76")]
+position = Vector2(10496, 555)
+detection_radius = 420.0
+animation_seed = 8.0
+
+[node name="Wallet_Extension_Flying" parent="Wallets" unique_id=1883332421 instance=ExtResource("15_pljue")]
+position = Vector2(11712, 390)
+animation_seed = 9.0
+
+[node name="Wallet_Extension_Walking_02" parent="Wallets" unique_id=132126385 instance=ExtResource("12_c2s76")]
+position = Vector2(12768, 555)
+animation_seed = 10.0
+
 [node name="Safes" type="Node2D" parent="." unique_id=1769681617]
 
 [node name="Safe_Section2Exit" parent="Safes" unique_id=1941264880 instance=ExtResource("17_5tfui")]
@@ -147,6 +198,9 @@ position = Vector2(7432, 288)
 
 [node name="Safe_FinalBank" parent="Safes" unique_id=669188405 instance=ExtResource("17_5tfui")]
 position = Vector2(9328, 300)
+
+[node name="Safe_ExtensionBank" parent="Safes" unique_id=543230414 instance=ExtResource("17_5tfui")]
+position = Vector2(14080, 555)
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1207000395]
 
@@ -207,6 +261,30 @@ tier = 4
 height_above_ground = 720.0
 decoration_seed = 8320
 
+[node name="Platform_Extension_Lower_A" parent="Platforms" unique_id=1188535656 instance=ExtResource("21_im7ls")]
+position = Vector2(10880, 315)
+width_tiles = 6.0
+decoration_seed = 10880
+
+[node name="Platform_Extension_Upper_A" parent="Platforms" unique_id=309106660 instance=ExtResource("21_im7ls")]
+position = Vector2(11456, 75)
+width_tiles = 4.0
+tier = 3
+height_above_ground = 480.0
+decoration_seed = 11456
+
+[node name="Platform_Extension_Lower_B" parent="Platforms" unique_id=681507354 instance=ExtResource("21_im7ls")]
+position = Vector2(12416, 315)
+width_tiles = 6.0
+decoration_seed = 12416
+
+[node name="Platform_Extension_Upper_B" parent="Platforms" unique_id=698076852 instance=ExtResource("21_im7ls")]
+position = Vector2(13120, 75)
+width_tiles = 4.0
+tier = 3
+height_above_ground = 480.0
+decoration_seed = 13120
+
 [node name="Pits" type="Node2D" parent="." unique_id=1711345096]
 
 [node name="Pit_Section2" parent="Pits" unique_id=793030163 instance=ExtResource("23_via5u")]
@@ -219,13 +297,18 @@ position = Vector2(6272, 555)
 left_ground_path = NodePath("../../Ground/Ground_02816_06144")
 right_ground_path = NodePath("../../Ground/Ground_06400_10304")
 
+[node name="Pit_Extension_01" parent="Pits" unique_id=139791305 instance=ExtResource("23_via5u")]
+position = Vector2(11904, 555)
+left_ground_path = NodePath("../../Ground/Ground_10304_11776")
+right_ground_path = NodePath("../../Ground/Ground_12032_15360")
+
 [node name="Portals" type="Node2D" parent="." unique_id=1943806544]
 
 [node name="Portal_Start" parent="Portals" unique_id=218191889 instance=ExtResource("25_ek63v")]
 position = Vector2(208, 555)
 
 [node name="Portal_Finish" parent="Portals" unique_id=1590948082 instance=ExtResource("28_uy3go")]
-position = Vector2(10048, 555)
+position = Vector2(15104, 555)
 
 [node name="Hero" type="Node2D" parent="." unique_id=1027239826]
 metadata/_edit_lock_ = true
@@ -291,3 +374,21 @@ position = Vector2(8448, 555)
 
 [node name="Flat_4_End" type="Marker2D" parent="StretchMarkers" unique_id=2008214518]
 position = Vector2(9088, 555)
+
+[node name="Platforms_4" type="Marker2D" parent="StretchMarkers" unique_id=291757499]
+position = Vector2(10304, 555)
+
+[node name="Platforms_4_End" type="Marker2D" parent="StretchMarkers" unique_id=427254545]
+position = Vector2(13312, 555)
+
+[node name="Flat_5" type="Marker2D" parent="StretchMarkers" unique_id=261405737]
+position = Vector2(13312, 555)
+
+[node name="Flat_5_End" type="Marker2D" parent="StretchMarkers" unique_id=439560149]
+position = Vector2(14080, 555)
+
+[node name="Finish_Clear_Stretch" type="Marker2D" parent="StretchMarkers" unique_id=1198597584]
+position = Vector2(14080, 555)
+
+[node name="Finish_Clear_Stretch_End" type="Marker2D" parent="StretchMarkers" unique_id=1646965348]
+position = Vector2(15104, 555)

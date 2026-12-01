@@ -10,7 +10,6 @@ var player_in_zone: CharacterBody2D
 var pass_exchanged := false
 @export var golden_bonus := false
 var pixel_font: SystemFont
-var exchange_audio: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("safe")
@@ -26,7 +25,6 @@ func _ready() -> void:
 		station_art.modulate = Color("#ffd86a")
 		_show_bonus_marker()
 	_create_notice_arrow()
-	_create_exchange_audio()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSFORM_CHANGED and Engine.is_editor_hint():
@@ -138,7 +136,7 @@ func _exchange_coins() -> void:
 	var payout := float(player_in_zone.get("money_converted")) - money_before
 	_flash()
 	_show_payout(payout)
-	exchange_audio.play()
+	GameAudio.play_deposit()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == player_in_zone:
@@ -188,32 +186,6 @@ func _show_payout(amount: float) -> void:
 	payout_tween.tween_property(payout_label, "position:y", -245.0, 0.8).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	payout_tween.tween_property(payout_label, "modulate:a", 0.0, 0.8).set_delay(0.2)
 	payout_tween.chain().tween_callback(payout_label.queue_free)
-
-func _create_exchange_audio() -> void:
-	exchange_audio = AudioStreamPlayer.new()
-	exchange_audio.name = "ExchangeChime"
-	exchange_audio.stream = _make_chime_stream()
-	exchange_audio.volume_db = -7.0
-	add_child(exchange_audio)
-
-func _make_chime_stream() -> AudioStreamWAV:
-	const SAMPLE_RATE := 22050
-	const DURATION := 0.28
-	var sample_count := int(SAMPLE_RATE * DURATION)
-	var samples := PackedByteArray()
-	samples.resize(sample_count * 2)
-	for index in sample_count:
-		var time := float(index) / float(SAMPLE_RATE)
-		var frequency := 880.0 if time < 0.13 else 1174.66
-		var envelope := 1.0 - time / DURATION
-		var sample := int(sin(TAU * frequency * time) * envelope * 9000.0)
-		samples.encode_s16(index * 2, sample)
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = SAMPLE_RATE
-	stream.stereo = false
-	stream.data = samples
-	return stream
 
 func _flash() -> void:
 	station_art.modulate = Color("#d6ffd8")
